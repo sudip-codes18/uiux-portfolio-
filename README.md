@@ -41,6 +41,7 @@ const sudip = {
     currentlyLearning: ["React", "Node.js"],
     designTool: "Figma",
     motto: "Think. Design. Develop. Create."
+    features: "call booking, memory view."
 };
 ```
 

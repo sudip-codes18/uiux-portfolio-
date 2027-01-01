@@ -77,6 +77,57 @@
         0% { width: 0%; opacity: 1; }
         100% { width: calc(100% + 10px); opacity: 1; }
     }
+
+    /* Smooth Dark Mode Theme */
+    body {
+        transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body.dark-mode {
+        background-color: #161114;
+        color: #f8f4f5;
+    }
+
+    body.dark-mode .bg-white {
+        background-color: #24191e !important;
+        color: #f8f4f5;
+    }
+
+    body.dark-mode .text-\[\#572333\] {
+        color: #f8f4f5 !important;
+    }
+
+    body.dark-mode .draggable-note .text-\[\#572333\] {
+        color: #572333 !important; /* Keep sticky note text dark for readability */
+    }
+
+    body.dark-mode .marker-box::after {
+        border-color: #f8f4f5;
+    }
+
+    body.dark-mode button.border {
+        border-color: #6b4e5a !important;
+        color: #f8f4f5 !important;
+    }
+
+    body.dark-mode button.border:hover {
+        background-color: #36252c !important;
+    }
+
+    body.dark-mode .border-t {
+        border-color: #3d2c33 !important;
+    }
+
+    body.dark-mode .bg-\[\#572333\] {
+        background-color: #0e0a0c !important;
+    }
+
+    /* Keep "Let's Talk" button readable in dark mode */
+    body.dark-mode button[onclick="openWhatsAppCall()"] {
+        background-color: #24191e !important;
+        border-color: #f8f4f5 !important;
+        color: #f8f4f5 !important;
+    }
 </style>
 
 <!-- 8. Google Structured Data (Person Schema) -->
@@ -108,6 +159,20 @@
 </head>
 
 <body class="bg-[#F7F3F3] min-h-screen overflow-x-hidden">
+
+<!-- REALISTIC DARK/LIGHT MODE TOGGLE SWITCH (Responsive Top Right) -->
+<div class="fixed top-4 right-4 md:top-6 md:right-12 lg:right-24 xl:right-32 z-50">
+    <label for="theme-toggle" class="relative inline-flex items-center cursor-pointer select-none" title="Toggle Dark Mode">
+        <input type="checkbox" id="theme-toggle" class="sr-only peer">
+        <!-- Switch Track -->
+        <div class="w-16 h-8 bg-[#e2d9dc] border-2 border-[#c8b9bf] rounded-full shadow-inner transition-colors duration-300 peer-checked:bg-[#2b1f25] peer-checked:border-[#6b4e5a] flex items-center justify-between px-2">
+            <i class="fa-solid fa-sun text-xs text-amber-500"></i>
+            <i class="fa-solid fa-moon text-xs text-indigo-300"></i>
+        </div>
+        <!-- Switch Thumb (Knob) -->
+        <span class="absolute left-1 top-1 w-6 h-6 bg-white rounded-full shadow-md transition-transform duration-300 ease-in-out peer-checked:translate-x-8 peer-checked:bg-[#f8f4f5]"></span>
+    </label>
+</div>
 
 <div class="max-w-3xl mx-auto px-4 md:px-8 py-6">
 
@@ -297,12 +362,37 @@ I'm Sudip,<br>
                     <a class="hover:text-red-500 transition duration-300" href="https://mail.google.com/mail/?view=cm&fs=1&to=sudipcreates3@gmail.com" target="_blank" aria-label="Email">
                         <i class="fa-solid fa-envelope text-3xl"></i>
                     </a>
+
+                    <!-- Tailwind Colorful Photos Button with Flying Flowers -->
+                    <div class="flex ml-4 sm:ml-20">
+                        <div class="group relative inline-block p-1">
+                            <button class="photo-btn relative z-10 cursor-pointer font-['Gochi_Hand'] text-lg font-bold tracking-wide text-white px-7 py-3 rounded-full border-2 border-white bg-gradient-to-r from-[#ff6b6b] via-[#feca57] to-[#54a0ff] shadow-[0_6px_18px_rgba(255,107,107,0.35)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_12px_28px_rgba(255,107,107,0.55)]">
+                                <i class="fa-solid fa-camera mr-1"></i> Photos
+                            </button>
+
+                            <!-- Flying Flowers (Pure Tailwind) -->
+                            <span class="pointer-events-none select-none absolute z-20 text-2xl -top-2 left-0 -rotate-12 drop-shadow-sm transition-all duration-700 ease-out group-hover:-translate-x-12 group-hover:-translate-y-12 group-hover:-rotate-180 group-hover:scale-50 group-hover:opacity-0">🌸</span>
+                            <span class="pointer-events-none select-none absolute z-20 text-2xl -top-3 left-8 rotate-12 drop-shadow-sm transition-all duration-700 ease-out group-hover:-translate-x-2 group-hover:-translate-y-16 group-hover:rotate-180 group-hover:scale-50 group-hover:opacity-0">🌼</span>
+                            <span class="pointer-events-none select-none absolute z-20 text-2xl -top-2 right-5 rotate-25 drop-shadow-sm transition-all duration-700 ease-out group-hover:translate-x-8 group-hover:-translate-y-14 group-hover:rotate-[200deg] group-hover:scale-50 group-hover:opacity-0">🌺</span>
+                            <span class="pointer-events-none select-none absolute z-20 text-2xl top-2 -right-2 -rotate-20 drop-shadow-sm transition-all duration-700 ease-out group-hover:translate-x-16 group-hover:-translate-y-4 group-hover:rotate-125 group-hover:scale-50 group-hover:opacity-0">🌷</span>
+                            <span class="pointer-events-none select-none absolute z-20 text-2xl -bottom-2 left-2 rotate-18 drop-shadow-sm transition-all duration-700 ease-out group-hover:-translate-x-10 group-hover:translate-y-12 group-hover:-rotate-150 group-hover:scale-50 group-hover:opacity-0">🌻</span>
+                            <span class="pointer-events-none select-none absolute z-20 text-2xl -bottom-3 left-11 -rotate-12 drop-shadow-sm transition-all duration-700 ease-out group-hover:translate-x-0 group-hover:translate-y-16 group-hover:rotate-160 group-hover:scale-50 group-hover:opacity-0">🌸</span>
+                            <span class="pointer-events-none select-none absolute z-20 text-2xl -bottom-2 right-4 rotate-30 drop-shadow-sm transition-all duration-700 ease-out group-hover:translate-x-12 group-hover:translate-y-12 group-hover:rotate-[210deg] group-hover:scale-50 group-hover:opacity-0">🌼</span>
+                            <span class="pointer-events-none select-none absolute z-20 text-2xl top-2 -left-2 -rotate-25 drop-shadow-sm transition-all duration-700 ease-out group-hover:-translate-x-16 group-hover:translate-y-1 group-hover:-rotate-[190deg] group-hover:scale-50 group-hover:opacity-0">🌺</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
 </div>
+
+<script>
+    document.querySelector(".photo-btn").addEventListener("click", function(){
+       window.location.href = "photo.html"
+    })
+</script>
 
 <!-- FOOTER -->
 <div class="bg-[#572333] w-full mt-10">
@@ -315,7 +405,26 @@ I'm Sudip,<br>
     </footer>
 </div>
 
-<!-- JAVASCRIPT FOR DRAGGING NOTES -->
+<script>
+    // Dark / Light Mode Toggle Logic
+    const themeToggle = document.getElementById('theme-toggle');
+
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        themeToggle.checked = true;
+    }
+
+    themeToggle.addEventListener('change', () => {
+        if (themeToggle.checked) {
+            document.body.classList.add('dark-mode');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.body.classList.remove('dark-mode');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+</script>
+
 <script>
     const notes = document.querySelectorAll('.draggable-note');
 
@@ -346,10 +455,9 @@ I'm Sudip,<br>
     });
 </script>
 
-<!-- WhatsApp Call Button Script -->
 <script>
     function openWhatsAppCall() {
-        const number = "9709430916";  // Replace with your number (country code + number, no + or spaces)
+        const number = "9709430916"; 
         const message = "Hi Sudip Tamang! I saw your portfolio and I'd like to talk. Let's have a call.";
         const encodedMessage = encodeURIComponent(message);
         window.open(`https://wa.me/${number}?text=${encodedMessage}`, "_blank");
